@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="js/vendor/nouislider/nouislider.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
   <title>Кекстаграм</title>
@@ -56,8 +57,8 @@
                   </div>
 
                   <!-- Изменение глубины эффекта, накладываемого на изображение -->
-                  <fieldset class="img-upload__effect-level  effect-level">
-                    <input class="effect-level__value" type="number" step="any" name="effect-level" value="">
+                  <fieldset class="img-upload__effect-level  effect-level hidden">
+                    <input class="effect-level__value" type="hidden" name="effect-level" value="">
                     <div class="effect-level__slider"></div>
                   </fieldset>
 
@@ -233,6 +234,7 @@
   </template>
 
   <script src="js/vendor/pristine/pristine.min.js"></script>
+  <script src="js/vendor/nouislider/nouislider.min.js"></script>
   <script src="js/main.js" type="module"></script>
 </body>
 </html>

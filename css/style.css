@@ -534,6 +534,10 @@ main {
 
   width: 495px;
   height: 33px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 13px 24px;
+  border: 0;
 
   font-size: 12px;
   line-height: 42px;
@@ -549,7 +553,27 @@ main {
           transform: translateX(-50%);
 }
 
-.effect-level__value {
+.effect-level__slider {
+  height: 7px;
+  border: 0;
+  box-shadow: none;
+}
+
+.effect-level__slider .noUi-connect {
+  background-color: #ffe753;
+}
+
+.effect-level__slider .noUi-handle {
+  top: -6px;
+  right: -10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.effect-level__slider .noUi-handle::before,
+.effect-level__slider .noUi-handle::after {
   display: none;
 }
 

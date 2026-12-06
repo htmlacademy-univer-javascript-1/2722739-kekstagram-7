@@ -1,3 +1,5 @@
+import {resetImageEditor} from './image-editor.js';
+
 const MAX_HASHTAGS = 5;
 const HASHTAG_PATTERN = /^#[\p{L}\p{Nd}]{1,19}$/u;
 
@@ -39,6 +41,7 @@ const closeUploadForm = () => {
   uploadOverlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
   uploadForm.reset();
+  resetImageEditor();
   pristine.reset();
   // Pristine удаляет сообщения, а ссылки на них в полях нужно очистить отдельно.
   [fileInput, hashtagInput, descriptionInput].forEach((input) => {
