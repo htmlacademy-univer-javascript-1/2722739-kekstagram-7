@@ -44,6 +44,16 @@ const onUploadFormKeydown = (event) => {
   }
 };
 
+const resetValidation = () => {
+  hashtags = [];
+  pristine.reset();
+  // Pristine удаляет сообщения, а ссылки на них в полях нужно очистить отдельно.
+  [fileInput, hashtagInput, descriptionInput].forEach((input) => {
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+  });
+};
+
 const onUploadFormReset = () => {
   if (uploadController) {
     uploadController.abort();
@@ -54,13 +64,7 @@ const onUploadFormReset = () => {
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onUploadFormKeydown);
   resetImageEditor();
-  hashtags = [];
-  pristine.reset();
-  // Pristine удаляет сообщения, а ссылки на них в полях нужно очистить отдельно.
-  [fileInput, hashtagInput, descriptionInput].forEach((input) => {
-    input.removeAttribute('aria-invalid');
-    input.removeAttribute('aria-describedby');
-  });
+  resetValidation();
 };
 
 const onTextFieldKeydown = (event) => {
@@ -108,6 +112,7 @@ const onUploadFormSubmit = (event) => {
     return;
   }
 
+  resetValidation();
   submitButton.disabled = true;
   uploadController = new AbortController();
   const {signal} = uploadController;

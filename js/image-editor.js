@@ -66,7 +66,7 @@ const resetEffect = () => {
 
 const onSliderUpdate = (values) => {
   if (currentEffect) {
-    const level = Number(values[0]);
+    const level = values[0];
     levelInput.value = level;
     preview.style.filter = `${currentEffect.filter}(${level}${currentEffect.unit})`;
   }
